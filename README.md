@@ -15,8 +15,8 @@ Pystyttää yhdellä komennolla idempotentisti kovennetun Apache2-verkkopalvelim
 
 Verkossa on paljon epämääräisiä ja huijauksia varten perustettuja huijausverkkokauppoja ja muita sivustoja. Tämä ohjelma on tehty, jotta ihmiset välttyisivät pienellä vaivalla pahimmilta huijauksilta. Projekti automatisoi palvelinympäristön ja työkalun käyttöönoton, jonka avulla loppukäyttäjät voivat tarkistaa:
 
-1. **Domainin rekisteröintiajankohdan (`whois`)**: Juuri luotu verkkotunnus voi olla merkki epäluotettavasta sivustosta.
-2. **Sijainnin ja nimipalvelutiedot (`nslookup` & `whois`)**: Näyttää palvelimen IP-osoitteet, nimipalvelimet ja rekisteröijän maakoodin.
+1. **Domainin rekisteröintiajankohdan (`whois`)**: Juuri luotu verkkotunnus voi olla merkki epäluotettavasta sivustosta. Domainin perusteella tarkastetaan onko kyseessä vanha ja luotettavaksi osoittautunut sivusto vai erittäin tuore sivusto, jolloin verkkosivulle ei kannata syöttää luottokorttitietojaan tai pankkitunnuksiaan.   
+2. **Sijainnin ja nimipalvelutiedot (`nslookup` & `whois`)**: Näyttää palvelimen IP-osoitteet, nimipalvelimet ja rekisteröijän maakoodin, mikäli ne on saatavissa. 
 3. **Tietoturva ja palomuuri (`ufw`)**: Ansible koventaa palvelimen sallimalla vain välttämättömän liikenteen (`22/tcp` SSH ja `80/tcp` HTTP).
 
 ## Rakenne ja idempotenssi
@@ -37,11 +37,23 @@ Testattu puhtaalla Debian-pohjaisella Linux-koneella (esim. Debian 12/13). Voit 
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git ansible
-git clone https://github.com
-cd domain-trust-checker && ansible-playbook -i hosts.ini site.yml -K
+git clone https://github.com/VaMaija/h6-Miniprojekti
+cd h6-Miniprojekti && ansible-playbook -i hosts.ini site.yml -K 
 ```
 
-Kun ajo on valmis, avaa selaimella osoite **`http://localhost`** ja syötä tarkistettavan sivuston osoite (esim. `verkkokauppa.com`).
+huom! Mikäli sinulla on käytössäsi porttia 80 -käyttävä ohjelma (esim Nginx-verkkopalvelin) sammuta sen käyttö:   
+    $sudo systemctl stop nginx  
+Tyhjennä myös verkkopalvelimen välimuisti.  
+    
+    
+
+Kun ajo on valmis, avaa selaimella osoite **`http://localhost`** ja syötä tarkistettavan sivuston osoite (esim. `verkkokauppa.com`). 
+
+<img width="560" height="377" alt="Näyttökuva 2026-11-29 180750" src="https://github.com/user-attachments/assets/384866cf-9b11-497c-95a0-4d5f677f9d92" />  
+
+<img width="424" height="197" alt="Näyttökuva 2026-11-29 180923" src="https://github.com/user-attachments/assets/782ab99d-64fe-498f-ab98-cbda47e74160" />  
+
+
 
 
 ## Lähteet ja tekoälyn käyttö
