@@ -1,4 +1,4 @@
-cat << 'EOF' > roles/domaincheck/files/index.php
+
 <?php
 $domain = '';
 $error = '';
@@ -26,11 +26,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['domain'])) {
             $ts = strtotime(str_replace('.', '-', $created));
             if ($ts !== false) {
                 $days = floor((time() - $ts) / 86400);
-                if ($days < 90) {
-                    $status_badge = '<span class="badge warn">HUOM: Alle 3 kk vanha domain (' . $days . ' pv) – tarkista huolella!</span>';
+                if ($days < 30) {
+                    $status_badge =
+                        '<span class="badge danger">⚠ ERITTÄIN UUSI DOMAIN (' .
+                        $days .
+                        ' pv) - suuri riski, tarkista erityisen huolellisesti!</span>';
+                
+                } elseif ($days < 90) {
+                    $status_badge =
+                        '<span class="badge warn">⚠ Alle 3 kk vanha domain (' .
+                        $days .
+                        ' pv) - ole varovainen.</span>';
+                
+                } elseif ($days < 365) {
+                    $status_badge =
+                        '<span class="badge info">ℹ Alle vuoden vanha domain (' .
+                        $days .
+                        ' pv).</span>';
+                
+                } elseif ($days < 1825) { // 5 vuotta
+                    $years = floor($days / 365);
+                
+                    $status_badge =
+                        '<span class="badge ok">✅ Vakiintunut domain (' .
+                        $years .
+                        ' vuotta).</span>';
+                
                 } else {
                     $years = floor($days / 365);
-                    $status_badge = '<span class="badge ok">Vakiintunut domain (ikä n. ' . $years . ' v / ' . $days . ' pv)</span>';
+                
+                    $status_badge =
+                        '<span class="badge excellent">✅✅ Pitkään käytössä ollut domain (' .
+                        $years .
+                        ' vuotta).</span>';
                 }
             }
         }
@@ -89,4 +117,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['domain'])) {
   </div>
 </body>
 </html>
-EOF
+
+

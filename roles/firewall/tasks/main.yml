@@ -1,5 +1,4 @@
-cat << 'EOF' > roles/firewall/tasks/main.yml
----
+
 - name: Install UFW firewall
   ansible.builtin.apt:
     name: ufw
@@ -22,4 +21,3 @@ cat << 'EOF' > roles/firewall/tasks/main.yml
   community.general.ufw:
     state: enabled
     policy: deny
-EOF

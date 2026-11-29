@@ -1,5 +1,5 @@
-cat << 'EOF' > roles/domaincheck/tasks/main.yml
----
+
+
 - name: Install Apache2, PHP, whois and dnsutils
   ansible.builtin.apt:
     name:
@@ -27,4 +27,3 @@ cat << 'EOF' > roles/domaincheck/tasks/main.yml
     name: apache2
     state: started
     enabled: true
-EOF
