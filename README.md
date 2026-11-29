@@ -3,7 +3,7 @@ This is a report about miniproject to HH class ICI001AS3A-3017
 # Verkkokaupan taustatarkistin (Domain Trust Checker)
 
 
-* **Tekijät:** Macobra87 & *(lisää tähän parisi nimimerkki)*
+* **Tekijät:** Macobra87 & VaMaija
 * **Lisenssi:** [GNU General Public License v3.0](LICENSE)
 * **Teknologia:** Ansible, Apache2, PHP, UFW, `whois`, `dnsutils`
 
