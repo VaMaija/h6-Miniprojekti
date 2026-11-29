@@ -1,0 +1,25 @@
+cat << 'EOF' > roles/firewall/tasks/main.yml
+---
+- name: Install UFW firewall
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: true
+
+- name: Allow SSH traffic
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
+- name: Allow HTTP traffic
+  community.general.ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+
+- name: Enable UFW firewall
+  community.general.ufw:
+    state: enabled
+    policy: deny
+EOF

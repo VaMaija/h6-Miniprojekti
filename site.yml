@@ -1,0 +1,9 @@
+cat << 'EOF' > site.yml
+---
+- name: Deploy Apache2, firewall and PHP Domain Trust Checker
+  hosts: webservers
+  become: true
+  roles:
+    - firewall
+    - domaincheck
+EOF

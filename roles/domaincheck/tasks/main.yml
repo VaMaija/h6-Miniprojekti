@@ -1,0 +1,30 @@
+cat << 'EOF' > roles/domaincheck/tasks/main.yml
+---
+- name: Install Apache2, PHP, whois and dnsutils
+  ansible.builtin.apt:
+    name:
+      - apache2
+      - libapache2-mod-php
+      - whois
+      - dnsutils
+    state: present
+
+- name: Remove default Apache index.html
+  ansible.builtin.file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Deploy Domain Trust Checker PHP application
+  ansible.builtin.copy:
+    src: index.php
+    dest: /var/www/html/index.php
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Ensure Apache2 is running and enabled
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true
+EOF
