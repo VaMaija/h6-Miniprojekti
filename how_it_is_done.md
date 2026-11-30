@@ -23,12 +23,7 @@ Lisää parityökaveri githubin asetukset-valikosta
     maija@Virtuaali:~/h6-Miniprojekti$ git commit -m "Lisäsin ensimmäiset ohjeet tekstinä" //commmit, eli antaa kommentin päivitykseen
     maija@Virtuaali:~/h6-Miniprojekti$ git push //päivittää tiedot githubin päähän näkyviin. 
 
-    maija@Virtuaali:~/h6-Miniprojekti$ mkdir public_site  
-    maija@Virtuaali:~/h6-Miniprojekti$ ls -l  //tarkasta public_siten oikeudet
-    
-    
-    maija@Virtuaali:~$ cd  ansible/roles
-    maija@Virtuaali:~/ansible/roles$ mkdir -p miniprojekti/tasks/  //luo ansibleen roolin miniprojekti  
+
       
     
     
